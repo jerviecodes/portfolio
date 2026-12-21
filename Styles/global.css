@@ -1,0 +1,75 @@
+/* Dimensions */
+
+:root
+{
+    /* Spacing */
+    --spacingSM: 8px;
+    --spacing: 16px;
+    --spacingLG: 24px;
+
+    /* Radius */
+    --radiusSM: 8px;
+    --radius: 16px;
+    --radiusLG: 24px;
+
+    /* Line */
+    --lineWidth: 1px;
+    --lineType: solid;
+
+    /* Height */
+    --heightSM: 28px;
+    --height: 32px;
+}
+
+
+/* Typography */
+
+:root
+{
+    /* Font */
+    --fontFamily: "Google Sans Flex", sans-serif;
+    --fontWeight: 400;
+
+    /* Font Size */
+    --fontSizeSM: 12px;
+    --fontSize: 18px;
+    --fontSizeLG: 24px;
+    --fontSizeXL: 47px;
+
+    /* Line Height */
+    --lineHeightSM: 140%;
+    --lineHeight: 140%;
+    --lineHeightLG: 140%;
+    --lineHeightXL: 120%;
+}
+
+
+/* Semantic Colors */
+
+:root
+{
+    /* Text */
+    --colorText: var(--neutral-400);
+    
+    /* Background */
+    --colorBg: var(--neutral-900);
+    
+    /* Border */
+    --colorBorder: var(--neutral-800);
+    --colorBorderHover: var(--accent-600);
+    --colorBorderActive: var(--accent-500);
+
+    /* Link */
+    --colorLink: var(--neutral-400);
+    --colorLinkHover: var(--accent-500);
+    --colorLinkActive: var(--accent-600);
+
+    /* Primary */
+    --colorPrimary: var(--accent-500);
+    --colorPrimaryText: var(--neutral-800);
+    --colorPrimaryTextHover: var(--neutral-800);
+    --colorPrimaryTextActive: var(--accent-600);
+    --colorPrimaryBg: var(--accent-500);
+    --colorPrimaryBgHover: var(--accent-500);
+    --colorPrimaryBgActive: var(--neutral-900);
+}

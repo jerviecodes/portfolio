@@ -1,0 +1,6 @@
+/* Project Pages */
+
+:nth-child(1 of p)
+{
+    padding-top: var(--spacing);
+}

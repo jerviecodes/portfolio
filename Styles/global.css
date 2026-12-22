@@ -3,14 +3,14 @@
 :root
 {
     /* Spacing */
-    --spacingSM: 8px;
+    --spacingSM: 10px;
     --spacing: 16px;
     --spacingLG: 24px;
 
     /* Radius */
     --radiusSM: 8px;
     --radius: 16px;
-    --radiusLG: 24px;
+    --radiusLG: 32px;
 
     /* Line */
     --lineWidth: 1px;

@@ -54,34 +54,6 @@
     border-pulse 2s ease-in-out .3s infinite;
 }
 
-@keyframes border-in
-{
-    from
-    {
-        border-color: var(--colorBorder);
-        box-shadow: 0 0 0 0 transparent;
-    }
-    to
-    {
-        border-color: var(--colorPrimary);
-        box-shadow: 0 0 12px color-mix(in srgb, var(--colorPrimary) 20%, transparent);
-    }
-}
-
-@keyframes border-pulse
-{
-    0%, 100%
-    {
-        border-color: var(--colorPrimary);
-        box-shadow: 0 0 12px color-mix(in srgb, var(--colorPrimary) 20%, transparent);
-    }
-    50%
-    {
-        border-color: color-mix(in srgb, var(--colorPrimary) 45%, var(--colorBorder));
-        box-shadow: 0 0 4px color-mix(in srgb, var(--colorPrimary) 8%, transparent);
-    }
-}
-
 .card:active {border-color: var(--colorBorderActive);}
 
 /* Dropdown */
@@ -151,14 +123,25 @@ p
     padding: 0 0 var(--spacing);
 }
 
-.link
+.link 
 {
     font-size: var(--fontSizeSM);
     color: var(--colorLink);
-    transition: color .3s ease-in-out;
+    transition: color .3s ease-in-out, text-shadow .3s ease-in-out;
 }
-.link:hover {color:var(--colorLinkHover)}
-.link:active {color: var(--colorLinkActive);}
+
+.link:hover 
+{
+    animation:
+        text-in .3s ease-out forwards,
+        text-pulse 2s ease-in-out .3s infinite;
+}
+
+.link:active 
+{
+    color: var(--colorText);
+    text-shadow: none;
+}
 
 /* Layout */
 

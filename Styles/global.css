@@ -73,3 +73,62 @@
     --colorPrimaryBgHover: var(--accent-500);
     --colorPrimaryBgActive: var(--neutral-900);
 }
+
+
+/* Animation */
+
+@keyframes text-in 
+{
+    from 
+    {
+        color: var(--colorText);
+        text-shadow: 0 0 0 transparent;
+    }
+    to 
+    {
+        color: var(--colorPrimary);
+        text-shadow: 0 0 12px color-mix(in srgb, var(--colorPrimary) 20%, transparent);
+    }
+}
+
+@keyframes border-in
+{
+    from
+    {
+        border-color: var(--colorBorder);
+        box-shadow: 0 0 0 0 transparent;
+    }
+    to
+    {
+        border-color: var(--colorPrimary);
+        box-shadow: 0 0 12px color-mix(in srgb, var(--colorPrimary) 20%, transparent);
+    }
+}
+
+@keyframes text-pulse 
+{
+    0%, 100% 
+    {
+        color: var(--colorPrimary);
+        text-shadow: 0 0 12px color-mix(in srgb, var(--colorPrimary) 20%, transparent);
+    }
+    50% 
+    {
+        color: color-mix(in srgb, var(--colorPrimary) 45%, var(--colorText));
+        text-shadow: 0 0 4px color-mix(in srgb, var(--colorPrimary) 8%, transparent);
+    }
+}
+
+@keyframes border-pulse
+{
+    0%, 100%
+    {
+        border-color: var(--colorPrimary);
+        box-shadow: 0 0 12px color-mix(in srgb, var(--colorPrimary) 20%, transparent);
+    }
+    50%
+    {
+        border-color: color-mix(in srgb, var(--colorPrimary) 45%, var(--colorBorder));
+        box-shadow: 0 0 4px color-mix(in srgb, var(--colorPrimary) 8%, transparent);
+    }
+}

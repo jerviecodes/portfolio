@@ -163,6 +163,18 @@ p
     align-items: center;
     padding: var(--spacingLG);
     border-bottom: var(--lineWidth) var(--lineType) var(--colorBorder);
+    position: relative;
+    z-index: 100;
+}
+
+.header:has(.dropdown:not([hidden])) ~ main 
+{
+    filter: blur(2px);
+}
+
+.content
+{
+    transition: filter .3s ease;
 }
 
 .section

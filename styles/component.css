@@ -5,6 +5,7 @@
     font-family: var(--fontFamily);
     font-weight: var(--fontWeight);
     line-height: var(--lineHeight);
+    box-sizing: border-box;
     text-decoration: unset;
     list-style: none;
     color: unset;
@@ -52,18 +53,19 @@
 {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: calc(var(--lineWidth) * -1);
     border-radius: inherit;
+    border: var(--lineWidth) var(--lineType) var(--colorPrimary);
     box-shadow: 0 0 12px color-mix(in srgb, var(--colorPrimary) 20%, transparent);
     opacity: 0;
     pointer-events: none;
+    will-change: opacity;
     transition: opacity .3s ease-in-out;
 }
 
 .card:hover
 {
-    border-color: var(--colorPrimary);
-    animation: border-pulse 2s ease-in-out .3s infinite;
+    border-color: color-mix(in srgb, var(--colorPrimary) 40%, var(--colorBorder));
 }
 
 .card:hover::before
@@ -79,7 +81,7 @@
     display: flex;
     flex-direction: column;
     position: absolute;
-    top: var(--spacingLG) * 2;
+    top: calc(var(--spacingLG) * 2);
     right: var(--spacingLG);
     width: 300px;
     gap: var(--spacing);
@@ -163,10 +165,21 @@ p
 
 /* Layout */
 
-.flex {
+.flex 
+{
     display: flex;
     gap: var(--spacing);
 }
+
+.grid
+{
+    --contentMinWidth: 260px;
+    display: grid;
+    gap: var(--spacing);
+    grid-auto-rows: 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--contentMinWidth)), 1fr));
+}
+
 
 .layout
 {

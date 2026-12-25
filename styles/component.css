@@ -17,6 +17,7 @@
 
 .button
 {
+    anchor-name: --projects-btn;
     display: flex;
     align-items: center;
     border: none;
@@ -27,11 +28,20 @@
     background: var(--colorPrimaryBg);
     color: var(--colorPrimaryText);
     transition: 
-        color .3s ease-in-out,
-        background-color .3s ease-in-out;
+        color var(--duration) var(--easing),
+        background-color var(--duration) var(--easing);
 }
-.button:hover {background: var(--colorPrimaryBgHover); color: var(--colorPrimaryTextHover);}
-.button:active {background: var(--colorPrimaryBgActive); color: var(--colorPrimaryTextActive);}
+.button:hover
+{
+    background: var(--colorPrimaryBgHover); 
+    color: var(--colorPrimaryTextHover);
+}
+
+.button:active 
+{
+    background: var(--colorPrimaryBgActive); 
+    color: var(--colorPrimaryTextActive);
+}
 
 /* Card */
 
@@ -50,29 +60,45 @@
 
 .dropdown
 {
-    display: flex;
+    display: none;
     flex-direction: column;
-    position: absolute;
-    top: calc(var(--spacingLG) + var(--height));
-    right: var(--spacingLG);
+    position: fixed;
+    inset: auto;    
+    position-anchor: --projects-btn;
+    top: anchor(bottom);
+    right: anchor(right);
+    margin-top: var(--spacingSM);
+
     width: 300px;
     gap: var(--spacing);
     padding: var(--spacing);
     border-radius: var(--radiusLG);
     border: var(--lineWidth) var(--lineType) var(--colorBorder);
     background: var(--colorBg);
-    opacity: 1;
+    
+    opacity: 0;
+    transform: translateX(var(--spacingLG));
     transition: 
-        opacity .3s ease-in-out,
-        visibility .3s ease-in-out,
-        transform .3s ease-in-out;
+        opacity var(--duration) var(--easing),
+        transform var(--duration) var(--easing),
+        overlay var(--duration) var(--easing) allow-discrete,
+        display var(--duration) var(--easing) allow-discrete;
 }
 
-.dropdown[hidden]
+.dropdown:popover-open
 {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateX(var(--spacingLG));
+    display: flex;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+@starting-style
+{
+    .dropdown:popover-open
+    {
+        opacity: 0;
+        transform: translateX(var(--spacingLG));
+    }
 }
 
 /* Logo */
@@ -137,14 +163,16 @@ p
     font-size: var(--fontSizeSM);
     color: var(--colorLink);
     text-shadow: 0 0 0 transparent;
-    transition: color .3s ease-in-out, text-shadow .3s ease-in-out;
+    transition: 
+        color var(--duration) var(--easing), 
+        text-shadow var(--duration) var(--easing);
 }
 
 .link:hover
 {
     color: var(--colorPrimary);
     text-shadow: 0 0 12px color-mix(in srgb, var(--colorPrimary) 20%, transparent);
-    animation: text-pulse 2s ease-in-out .3s infinite;
+    animation: text-pulse 2s var(--easing) var(--duration) infinite;
 }
 
 .link:active
@@ -173,9 +201,11 @@ p
     z-index: 100;
 }
 
-.header:has(.dropdown:not([hidden])) ~ main 
+.header:has(.dropdown:popover-open) ~ main 
 {
-    filter: blur(2px);
+    filter: blur(2px);  
+    pointer-events: none;
+    user-select: none;
 }
 
 .footer
@@ -188,7 +218,7 @@ p
 
 .content
 {
-    transition: filter .3s ease;
+    transition: filter var(--duration) var(--easing);
 }
 
 .section
@@ -213,14 +243,14 @@ p
     grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--contentMinWidth)), 1fr));
 }
 
-/* Effects */
+/* Shared Effects */
 
 .card,
 .logo
 {
     position: relative;
     border: var(--lineWidth) var(--lineType) var(--colorBorder);
-    transition: border-color .3s ease-in-out;
+    transition: border-color var(--duration) var(--easing);
 }
 
 .card::before,
@@ -235,7 +265,7 @@ p
     opacity: 0;
     pointer-events: none;
     will-change: opacity;
-    transition: opacity .3s ease-in-out;
+    transition: opacity var(--duration) var(--easing);
 }
 
 .card:hover,
@@ -248,5 +278,5 @@ p
 .logo:hover::before
 {
     opacity: 1;
-    animation: glow-pulse 2s ease-in-out .3s infinite;
+    animation: glow-pulse 2s var(--easing) var(--duration) infinite;
 }

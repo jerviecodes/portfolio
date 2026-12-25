@@ -1,63 +1,63 @@
 const dropdownToggle = document.querySelector(".dropdown-toggle");
 const dropdown = document.querySelector(".dropdown");
 const nav = document.querySelector("nav");
-
-const isOpen = () => !dropdown.hasAttribute("hidden");
+let closeTimer;
 
 const openMenu = () =>
 {
-    dropdownToggle.setAttribute("aria-expanded", "true");
-    dropdown.removeAttribute("hidden");
+    clearTimeout(closeTimer);
+    dropdown.showPopover();
 }
 
 const closeMenu = () =>
 {
-    dropdownToggle.setAttribute("aria-expanded", "false");
-    dropdown.setAttribute("hidden", "");
+    closeTimer = setTimeout(() =>
+    {
+        if (dropdown.matches(":popover-open"))
+        {
+            dropdown.hidePopover();
+        }
+    }, 150);
 }
 
-const toggleMenu = () => isOpen() ? closeMenu() : openMenu();
-
-dropdownToggle.addEventListener("pointerenter", (e) =>
+[dropdownToggle, dropdown].forEach((element) =>
 {
-    if (e.pointerType === "mouse")
+    element.addEventListener("pointerenter", (e) =>
     {
-        openMenu();
+        if (e.pointerType === "mouse")
+        {
+            openMenu();
+        }
+    });
+});
+
+nav.addEventListener("mouseleave", closeMenu);
+
+nav.addEventListener("focusout", (e) =>
+{
+    const isFocusInside = nav.contains(e.relatedTarget);
+
+    if (!isFocusInside && dropdown.matches(":popover-open"))
+    {
+        dropdown.hidePopover();
     }
 });
 
-dropdownToggle.addEventListener("click", toggleMenu);
-nav.addEventListener("mouseleave", closeMenu);
-
 document.addEventListener("keydown", (e) =>
 {
-    if (e.key === "Escape" && isOpen())
+    if (e.key === "Escape" && dropdown.matches(":popover-open"))
     {
-        closeMenu();
+        dropdown.hidePopover();
         dropdownToggle.focus();
     }
 });
 
-document.addEventListener("click", (e) =>
+/* Skip page transition if target link is same as current page */
+
+window.addEventListener("pageswap", (e) =>
 {
-    const isClickInside =
-        dropdown.contains(e.target) || dropdownToggle.contains(e.target);
-
-    if (isOpen() && !isClickInside)
+    if (e.viewTransition && e.activation?.entry?.url === window.location.href)
     {
-        e.preventDefault();
-        e.stopPropagation();
-        closeMenu();
-    }
-}, true);
-
-nav.addEventListener("focusout", (e) =>
-{
-    const isFocusMovingInside =
-        dropdown.contains(e.relatedTarget) || dropdownToggle.contains(e.relatedTarget);
-
-    if (!isFocusMovingInside)
-    {
-        closeMenu();
+        e.viewTransition.skipTransition();
     }
 });

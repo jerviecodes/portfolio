@@ -21,15 +21,17 @@
 <body class="layout">
 
     <header class="header">
-        <a class="logo" href="index.html" aria-label="Home">
+        <a 
+            class="logo" 
+            href="index.html" 
+            aria-label="Home">
             <img src="logo.png"/>
         </a>
 
         <nav>
             <button 
                 class="button dropdown-toggle" 
-                aria-controls="projects-menu" 
-                aria-expanded="false">
+                popovertarget="projects-menu">
                 Projects
             </button>
 
@@ -37,13 +39,12 @@
                 id="projects-menu" 
                 class="dropdown" 
                 role="list" 
-                hidden>
+                popover="auto">
 
                 <li class="flex">
                     <a 
                         class="card" 
-                        href="projects/design-system.html" 
-                        aria-label="Ant Design-Based Design System">
+                        href="projects/design-system.html">
                         <h2>
                             Ant Design-Based Design System
                         </h2>
@@ -56,8 +57,7 @@
                 <li class="flex">
                     <a 
                         class="card" 
-                        href="projects/webshop.html" 
-                        aria-label="B2B Webshop & Checkout Renewal">
+                        href="projects/webshop.html">
                         <h2>
                             B2B Webshop & Checkout Renewal
                         </h2>
@@ -70,8 +70,7 @@
                 <li class="flex">
                     <a 
                         class="card" 
-                        href="projects/design-to-code.html" 
-                        aria-label="Design-to-Code">
+                        href="projects/design-to-code.html">
                         <h2 class="card-title">
                             Design-to-Code
                         </h2>
@@ -103,8 +102,7 @@
             <div class="grid">
                 <a 
                     class="card" 
-                    href="projects/design-system.html" 
-                    aria-label="Ant Design-Based Design System">
+                    href="projects/design-system.html">
                     <h2>
                         Ant Design-Based Design System
                     </h2>
@@ -114,8 +112,7 @@
                 </a>
                 <a 
                     class="card" 
-                    href="projects/webshop.html" 
-                    aria-label="B2B Webshop & Checkout Renewal">
+                    href="projects/webshop.html">
                     <h2>
                         B2B Webshop & Checkout Renewal
                     </h2>
@@ -125,8 +122,7 @@
                 </a>
                 <a 
                     class="card" 
-                    href="projects/design-to-code.html" 
-                    aria-label="Design-to-Code">
+                    href="projects/design-to-code.html">
                     <h2 class="card-title">
                         Design-to-Code
                     </h2>
@@ -138,8 +134,11 @@
         </section>
     </main>
     <footer class="footer">
-        <a class="link" href="index.html">
+        <a 
+            class="link" 
+            href="index.html">
             @jerviecodes
         </a>
     </footer>
 </body>
+</html>

@@ -4,3 +4,31 @@
 {
     padding-top: var(--spacing);
 }
+
+@media (prefers-reduced-motion: no-preference)
+{
+    .header
+    {
+        view-transition-name: header;
+    }
+
+    .footer
+    {
+        view-transition-name: footer;
+    }
+
+    .content
+    {
+        view-transition-name: content;
+    }
+
+    ::view-transition-old(content)
+    {
+        animation: content-out var(--duration) var(--easing) forwards;
+    }
+
+    ::view-transition-new(content)
+    {
+        animation: content-in var(--duration) var(--easing) forwards;
+    }
+}

@@ -74,6 +74,12 @@
 
 /* Animation */
 
+:root
+{
+    --duration: .3s;
+    --easing: ease-in-out;
+}
+
 @keyframes text-pulse
 {
     0%, 100%
@@ -107,5 +113,31 @@
     50%
     {
         opacity: .4;
+    }
+}
+
+@keyframes content-out
+{
+    to
+    {
+        opacity: 0;
+        transform: translateX(calc(var(--spacingLG) * -1));
+    }
+}
+
+@keyframes content-in
+{
+    from
+    {
+        opacity: 0;
+        transform: translateX(var(--spacingLG));
+    }
+}
+
+@media (prefers-reduced-motion: no-preference)
+{
+    @view-transition
+    {
+        navigation: auto;
     }
 }

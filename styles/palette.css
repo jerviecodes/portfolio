@@ -2,18 +2,9 @@
 
 :root
 {
-    /* Neutral */
-    --neutral-100: #E2DFDF;
-    --neutral-200: #D9D4D4;
-    --neutral-300: #CCC6C6;
-    --neutral-400: #ADA3A3;
-    --neutral-500: #877979;
-    --neutral-600: #6E5D5D;
-    --neutral-700: #523F3F;
-    --neutral-800: #372727;
-    --neutral-900: #1D1212;
-
-    /* Accent */
-    --accent-500: #4AEC68;
-    --accent-600: #2e683a;
+    --grey: #858585;
+    --mocha: #372727;
+    --black: #050101;
+    --malachite: #4AEC68;
+    --emerald: #2e683a;
 }

@@ -19,6 +19,7 @@
     /* Height */
     --heightSM: 28px;
     --height: 32px;
+    --heightLG: 40px;
 }
 
 
@@ -49,27 +50,25 @@
 :root
 {
     /* Text */
-    --colorText: var(--neutral-400);
+    --colorText: var(--grey);
     
     /* Background */
-    --colorBg: var(--neutral-900);
+    --colorBg: var(--black);
     
     /* Border */
-    --colorBorder: var(--neutral-800);
+    --colorBorder: var(--mocha);
 
     /* Link */
-    --colorLink: var(--neutral-400);
-    --colorLinkHover: var(--accent-500);
-    --colorLinkActive: var(--accent-600);
+    --colorLink: var(--grey);
 
     /* Primary */
-    --colorPrimary: var(--accent-500);
-    --colorPrimaryText: var(--neutral-800);
-    --colorPrimaryTextHover: var(--neutral-800);
-    --colorPrimaryTextActive: var(--accent-600);
-    --colorPrimaryBg: var(--accent-500);
-    --colorPrimaryBgHover: var(--accent-500);
-    --colorPrimaryBgActive: var(--neutral-900);
+    --colorPrimary: var(--malachite);
+    --colorPrimaryText: var(--black);
+    --colorPrimaryTextHover: var(--black);
+    --colorPrimaryTextActive: var(--emerald);
+    --colorPrimaryBg: var(--malachite);
+    --colorPrimaryBgHover: var(--emerald);
+    --colorPrimaryBgActive: var(--black);
 }
 
 
